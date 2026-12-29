@@ -770,11 +770,11 @@ void MainMenuUtil_DecryptReceivedWonderCard(MysteryGiftEventData *eventData, Won
     Heap_Free(cryptoCtx);
 }
 
-void MainMenuUtil_ListMenuCursorCB(ListMenu *listMenu, u32 index, u8 onInit)
+void MainMenuUtil_ListMenuCursorCB(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     switch (onInit) {
     case FALSE:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     case TRUE:
         break;

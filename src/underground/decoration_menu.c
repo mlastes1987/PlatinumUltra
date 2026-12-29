@@ -116,7 +116,7 @@ BOOL DecorationMenu_Main(DecorationMenu *menu)
     return FALSE;
 }
 
-static void DecorationMenu_PrintOptionDescription(ListMenu *unused, u32 index, u8 unused2)
+static void DecorationMenu_PrintOptionDescription(ListMenu *unused, MenuSelection index, u8 unused2)
 {
     const int descriptionBankEntries[4] = {
         UndergroundBaseDecoration_Text_DecorateDescription,
@@ -192,16 +192,16 @@ static void DecorationMenu_HandleInput(DecorationMenu *menu)
     case MENU_NOTHING_CHOSEN:
         return;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->lastInput = input;
         menu->state = DECORATION_MENU_STATE_OPTION_SELECTED;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     default:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->lastInput = input;
         menu->state = DECORATION_MENU_STATE_OPTION_SELECTED;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     }
 }
@@ -219,7 +219,7 @@ static void DecorationMenu_Clear(DecorationMenu *menu)
     StringList_Free(menu->menuOptions);
 }
 
-static void DecorationGoodsMenu_ColorPlacedGoods(ListMenu *listMenu, u32 value, u8 unused)
+static void DecorationGoodsMenu_ColorPlacedGoods(ListMenu *listMenu, MenuSelection value, u8 unused)
 {
     u8 isGoodNotPlaced = value & 0x1;
 
@@ -304,17 +304,17 @@ static void DecorationGoodsMenu_HandleInput(DecorationGoodsMenu *menu)
     case MENU_CANCEL:
         menu->lastInput = MENU_CANCEL;
         menu->state = DECORATION_GOODS_MENU_STATE_OPTION_SELECTED;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     default:
         menu->lastInput = trueInput;
         menu->state = DECORATION_GOODS_MENU_STATE_OPTION_SELECTED;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     }
 }
 
-static void DecorationGoodsMenu_PrintGoodDescription(ListMenu *listMenu, u32 value, u8 unused)
+static void DecorationGoodsMenu_PrintGoodDescription(ListMenu *listMenu, MenuSelection value, u8 unused)
 {
     Underground *underground = (Underground *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     u32 optionCount = ListMenu_GetAttribute(listMenu, LIST_MENU_COUNT);
@@ -455,6 +455,6 @@ static void DecorationMenu_UpdateCursorPos(DecorationMenu *menu)
     ListMenu_CalcTrueCursorPos(menu->listMenu, &menu->cursorPos);
 
     if (prevPos != menu->cursorPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }

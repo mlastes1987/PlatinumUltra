@@ -82,8 +82,8 @@ static BOOL WaitForFinishedPrinting(FrontierScriptContext *ctx);
 static void AddListMenuEntry(FrontierMenuManager *menuManager, u32 entryID, u32 altTextEntryID, u32 index);
 static u32 CalcListMenuWidth(FrontierMenuManager *param0);
 static void InitListMenuTemplate(FrontierMenuManager *menuManager);
-static void SetListMenuItemAltColor(ListMenu *listMenu, u32 index, u8 yOffset);
-static void ListMenuDummyCursorCallback(ListMenu *listMenu, u32 index, u8 onInit);
+static void SetListMenuItemAltColor(ListMenu *listMenu, MenuSelection index, u8 yOffset);
+static void ListMenuDummyCursorCallback(ListMenu *listMenu, MenuSelection index, u8 onInit);
 static void ListMenuSysTaskCallback(SysTask *task, void *data);
 static void FreeManagerWithListMenu(FrontierMenuManager *menuManager, u8 playSound);
 static void UpdateListMenuAltText(FrontierMenuManager *menuManager);
@@ -364,7 +364,7 @@ static void MenuSysTaskCallback(SysTask *task, void *data)
 
 static void FreeManagerWithMenu(FrontierMenuManager *menuManager)
 {
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
 
     Menu_Free(menuManager->menu, NULL);
     Window_EraseStandardFrame(menuManager->menuTemplate.window, FALSE);
@@ -496,7 +496,7 @@ static void InitListMenuTemplate(FrontierMenuManager *menuManager)
     menuManager->listMenuTemplate.parent = menuManager;
 }
 
-static void SetListMenuItemAltColor(ListMenu *listMenu, u32 index, u8 yOffset)
+static void SetListMenuItemAltColor(ListMenu *listMenu, MenuSelection index, u8 yOffset)
 {
     if (index == MENU_HEADER) {
         ListMenu_SetAltTextColors(listMenu, 3, 15, 4);
@@ -505,7 +505,7 @@ static void SetListMenuItemAltColor(ListMenu *listMenu, u32 index, u8 yOffset)
     }
 }
 
-static void ListMenuDummyCursorCallback(ListMenu *listMenu, u32 index, u8 onInit)
+static void ListMenuDummyCursorCallback(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
 }
@@ -523,13 +523,13 @@ static void ListMenuSysTaskCallback(SysTask *task, void *data)
         return;
     }
 
-    u32 selectedEntry = ListMenu_ProcessInput(menuManager->listMenu);
+    MenuSelection selectedEntry = ListMenu_ProcessInput(menuManager->listMenu);
     u16 cursorPos = menuManager->cursorPos;
 
     ListMenu_CalcTrueCursorPos(menuManager->listMenu, &menuManager->cursorPos);
 
     if (cursorPos != menuManager->cursorPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     if (JOY_REPEAT(PAD_KEY_UP) || JOY_REPEAT(PAD_KEY_DOWN) || JOY_REPEAT(PAD_KEY_LEFT) || JOY_REPEAT(PAD_KEY_RIGHT)) {
@@ -544,7 +544,7 @@ static void ListMenuSysTaskCallback(SysTask *task, void *data)
             break;
         case MENU_CANCEL:
             if (menuManager->canExitWithB == TRUE) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 *menuManager->selectedOptionPtr = MENU_CANCEL;
 
                 FreeManagerWithListMenu(data, TRUE);
@@ -552,7 +552,7 @@ static void ListMenuSysTaskCallback(SysTask *task, void *data)
 
             break;
         default:
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             *menuManager->selectedOptionPtr = selectedEntry;
 
             FreeManagerWithListMenu(data, TRUE);
@@ -564,7 +564,7 @@ static void ListMenuSysTaskCallback(SysTask *task, void *data)
 static void FreeManagerWithListMenu(FrontierMenuManager *menuManager, u8 playSound)
 {
     if (playSound == TRUE) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     ListMenu_Free(menuManager->listMenu, NULL, NULL);

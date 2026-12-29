@@ -1,12 +1,12 @@
-﻿#include "gts_application/screens/deposit.h"
+#include "gts_application/screens/deposit.h"
 
 #include <dwc.h>
 #include <nitro.h>
 #include <string.h>
 
 #include "constants/species.h"
+#include "constants/species_data_params.h"
 #include "generated/gender_ratios.h"
-#include "generated/species_data_params.h"
 
 #include "gts_application/application.h"
 #include "gts_application/gts.h"
@@ -538,7 +538,7 @@ static int GTSDeposit_HandleCharpadInput(GTSApplicationState *appState)
         ListMenu_Free(appState->activeListMenu, &appState->speciesMenuState->charpadScrollPos, &appState->speciesMenuState->charpadCursorPos);
         StringList_Free(appState->menuStringList);
         appState->currentScreenInstruction = GTSDEPOSIT_SHOW_SPECIES_MENU;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     case MENU_CANCEL:
         ListMenu_Free(appState->activeListMenu, &appState->speciesMenuState->charpadScrollPos, &appState->speciesMenuState->charpadCursorPos);
@@ -549,7 +549,7 @@ static int GTSDeposit_HandleCharpadInput(GTSApplicationState *appState)
         Window_Remove(&appState->menuButtonWindows[1]);
         GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SELECT_POKEMON, SCREEN_ARGUMENT_CHOOSE_OFFER_MON);
         appState->currentScreenInstruction = GTSDEPOSIT_BEGIN_EXIT;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         break;
     }
 
@@ -595,7 +595,7 @@ static int GTSDeposit_HandleSpeciesInput(GTSApplicationState *appState)
         Window_Remove(&appState->menuButtonWindows[0]);
         Window_Remove(&appState->menuButtonWindows[1]);
         appState->currentScreenInstruction = GTSDEPOSIT_WAIT_FADE_IN;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         GTS_SaveTabScrollState(&appState->charpadScrollState, appState->speciesMenuState->charpadScrollPos + appState->speciesMenuState->charpadCursorPos, appState->speciesMenuState->speciesListScrollPos, appState->speciesMenuState->speciesListCursorPos);
         break;
     default:
@@ -608,7 +608,7 @@ static int GTSDeposit_HandleSpeciesInput(GTSApplicationState *appState)
         Window_Remove(&appState->menuButtonWindows[0]);
         Window_Remove(&appState->menuButtonWindows[1]);
         appState->depositRequirements.species = input;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         appState->speciesMenuState->selectedSpeciesGenderRatio = SpeciesData_GetSpeciesValue(input, SPECIES_DATA_GENDER_RATIO);
 
         if (GTSDeposit_TryAutoSetGender(&appState->depositRequirements, appState->speciesMenuState->selectedSpeciesGenderRatio)) {
@@ -658,7 +658,7 @@ static int GTSDeposit_HandleGenderInput(GTSApplicationState *appState)
         Window_EraseStandardFrame(&appState->menuButtonWindows[0], 0);
         Window_EraseMessageBox(&appState->bottomInstructionWindow, 0);
         Window_Remove(&appState->menuButtonWindows[0]);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         appState->currentScreenInstruction = GTSDEPOSIT_WAIT_FADE_IN;
         break;
 
@@ -669,7 +669,7 @@ static int GTSDeposit_HandleGenderInput(GTSApplicationState *appState)
         StringList_Free(appState->menuStringList);
         Window_EraseStandardFrame(&appState->menuButtonWindows[0], 0);
         Window_Remove(&appState->menuButtonWindows[0]);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         appState->depositRequirements.gender = input + 1;
         appState->currentScreenInstruction = GTSDEPOSIT_SHOW_LEVEL_PROMPT;
         GTSDeposit_DrawWantedCriteria(appState->gtsMessageLoader, appState->speciesMessageLoader, appState->stringTemplate, &appState->infoWindows[0], appState->depositRequirements.species, appState->depositRequirements.gender, -1);
@@ -713,7 +713,7 @@ static int GTSDeposit_HandleLevelInput(GTSApplicationState *appState)
         Window_EraseStandardFrame(&appState->menuButtonWindows[0], 0);
         Window_EraseMessageBox(&appState->bottomInstructionWindow, 0);
         Window_Remove(&appState->menuButtonWindows[0]);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         if (GTSDeposit_TryAutoSetGender(&appState->depositRequirements, appState->speciesMenuState->selectedSpeciesGenderRatio)) {
             appState->currentScreenInstruction = GTSDEPOSIT_WAIT_FADE_IN;
@@ -722,7 +722,7 @@ static int GTSDeposit_HandleLevelInput(GTSApplicationState *appState)
         }
         break;
     default:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         ListMenu_Free(appState->activeListMenu, NULL, NULL);
         StringList_Free(appState->menuStringList);
         Window_EraseStandardFrame(&appState->menuButtonWindows[0], 0);
@@ -754,7 +754,7 @@ static int GTSDeposit_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSDeposit_HandleConfirmationInput(GTSApplicationState *appState)
 {
-    int input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (input != MENU_NOTHING_CHOSEN) {
         if (input == MENU_CANCEL) {
@@ -1115,7 +1115,7 @@ ListMenu *GTS_CreateSpeciesMenu(GTSApplicationState *appState, StringList **stri
     return ListMenu_New(&template, appState->charpadScrollState.cursorPos[charpad], appState->charpadScrollState.scrollPos[charpad], HEAP_ID_62);
 }
 
-static sGenderSelectionOptions[][2] = {
+static int sGenderSelectionOptions[][2] = {
     { GTS_Text_Either, 2 },
     { GTS_Text_MaleIcon, 0 },
     { GTS_Text_FemaleIcon, 1 },
@@ -1240,16 +1240,16 @@ void GTS_SetSelectedCountry(GTSApplicationState *appState, int selectedCountryIn
     }
 }
 
-u32 GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
+MenuSelection GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
 {
     u16 pos;
-    u32 menuInput = ListMenu_ProcessInput(menu);
+    MenuSelection menuInput = ListMenu_ProcessInput(menu);
 
     ListMenu_CalcTrueCursorPos(menu, &pos);
 
     if (*input != pos) {
         if (*input != 0xffff) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
 
         *input = pos;

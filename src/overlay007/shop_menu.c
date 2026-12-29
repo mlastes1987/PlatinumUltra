@@ -4,10 +4,10 @@
 #include <string.h>
 
 #include "constants/field/window.h"
+#include "constants/game_records.h"
 #include "constants/heap.h"
 #include "constants/items.h"
 #include "constants/map_object.h"
-#include "generated/game_records.h"
 
 #include "applications/capsule_menu/main.h"
 #include "field/field_system.h"
@@ -83,8 +83,8 @@ static u8 Shop_MoveCamera(ShopMenu *shopMenu);
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu);
 static u8 Shop_MoveCameraBack(FieldSystem *fieldSystem, ShopMenu *shopMenu);
 static void Shop_InitItemsList(ShopMenu *shopMenu);
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit);
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset);
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit);
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset);
 static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney);
 static u8 Shop_ShowPurchaseMenu(ShopMenu *shopMenu);
 static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu);
@@ -695,12 +695,12 @@ static void Shop_InitItemsList(ShopMenu *shopMenu)
     shopMenu->listMenu = ListMenu_New(&listTemplate, 0, 0, HEAP_ID_FIELD2);
 }
 
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
     if (onInit != TRUE) {
-        Sound_PlayEffect(SEQ_SE_DP_BAG_004_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_BAG_004);
     }
 
     Window_FillTilemap(&shopMenu->windows[SHOP_WINDOW_ITEM_DESCRIPTION], 0);
@@ -759,7 +759,7 @@ static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
     Window_ScheduleCopyToVRAM(&shopMenu->windows[SHOP_WINDOW_ITEM_DESCRIPTION]);
 }
 
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -858,7 +858,7 @@ static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney)
 
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
 {
-    u32 input;
+    MenuSelection input;
     u16 prevPos, currPos;
 
     ListMenu_GetListAndCursorPos(shopMenu->listMenu, NULL, &prevPos);
@@ -878,7 +878,7 @@ static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
         Shop_DestroyStaticWindows(shopMenu);
         Shop_RestoreBgPriorities(shopMenu);
         Bg_ClearTilemap(shopMenu->bgConfig, BG_LAYER_MAIN_1);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return SHOP_STATE_MOVE_CAMERA_BACK;
     default: {
         String *string;
@@ -917,7 +917,7 @@ static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
         }
 
         if (shopMenu->martType == MART_TYPE_DECOR) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             return Shop_ShowPurchaseMessage(shopMenu);
         }
 
@@ -941,7 +941,7 @@ static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
         shopMenu->fieldMsgPrinterId = FieldMessage_Print(&shopMenu->windows[SHOP_WINDOW_MESSAGE], shopMenu->string, shopMenu->options, 1);
 
         Shop_SetScrollSpritesPositionXY(shopMenu, TRUE);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         return SHOP_STATE_SHOW_PURCHASE_MENU;
     }
@@ -997,7 +997,7 @@ static void Shop_ShowQtyWithinInventory(ShopMenu *shopMenu)
 static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu)
 {
     if (sub_0208C15C(&shopMenu->itemAmount, shopMenu->itemAmountMax) != FALSE) {
-        Sound_PlayEffect(SEQ_SE_DP_BAG_004_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_BAG_004);
         Shop_ShowQtyTotalItemPurchase(shopMenu, TRUE);
         return SHOP_STATE_SELECT_PURCHASE_MENU;
     }
@@ -1008,7 +1008,7 @@ static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu)
         Window_EraseStandardFrame(&shopMenu->windows[SHOP_WINDOW_ITEMS_IN_BAG], TRUE);
         Window_EraseStandardFrame(&shopMenu->windows[SHOP_WINDOW_QUANTITY_TOTAL_PRICE], TRUE);
         Window_FillTilemap(&shopMenu->windows[SHOP_WINDOW_MESSAGE], 15);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         return Shop_ShowPurchaseMessage(shopMenu);
     }
@@ -1026,7 +1026,7 @@ static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu)
         Shop_SetCursorSpritePalette(shopMenu, FALSE);
 
         Window_ScheduleCopyToVRAM(&shopMenu->windows[SHOP_WINDOW_ITEM_DESCRIPTION]);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         return SHOP_STATE_SELECT_BUY_MENU;
     }
@@ -1193,7 +1193,7 @@ static u8 Shop_SelectConfirmPurchase(ShopMenu *shopMenu)
         String_Free(string);
         Window_FillTilemap(&shopMenu->windows[SHOP_WINDOW_MESSAGE], 15);
         shopMenu->fieldMsgPrinterId = FieldMessage_Print(&shopMenu->windows[SHOP_WINDOW_MESSAGE], shopMenu->string, shopMenu->options, TRUE);
-        Sound_PlayEffect(SEQ_SE_DP_REGI_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_REGI);
         return SHOP_STATE_CONFIRM_PURCHASE;
     }
     case MENU_CANCEL:

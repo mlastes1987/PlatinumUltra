@@ -45,7 +45,7 @@ static void ov62_02234A10(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v2, 2, 8, 16, 16, 2, 14, 300);
     Window_FillTilemap(v2, 0x0);
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, 192);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_TouchHere);
     v1 = ov62_0223429C(v2, v0);
 
     Text_AddPrinterWithParamsAndColor(v2, FONT_SYSTEM, v0, v1, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 14, 0), NULL);
@@ -88,7 +88,7 @@ static BOOL ov62_02234AB4(UnkStruct_0208C06C *param0)
         sub_0208B8B8(param0->unk_6F4, 256 / 2, 192 + 24);
         sub_0208B9E0(param0->unk_6F4, 1);
         sub_0208B8B0(param0->unk_6F4, 1);
-        Sound_PlayEffect(SEQ_SE_PL_BREC11_2_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC11_2);
         param0->unk_08++;
         break;
     case 2:
@@ -176,7 +176,7 @@ static BOOL ov62_02234CDC(UnkStruct_0208C06C *param0)
             break;
         }
 
-        Sound_PlayEffect(SEQ_SE_PL_BREC03_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC03);
 
         param0->unk_0C = 16;
         param0->unk_08++;

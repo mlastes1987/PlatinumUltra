@@ -67,7 +67,7 @@ void *LakeGuardiansArrival_Init(SpearPillarCutsceneData *cutscene)
     G2S_BlendNone();
     G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, 7, 8);
 
-    SpearPillarCutscene_SwapDisplay(1);
+    SpearPillarCutscene_SwapDisplay(DS_SCREEN_SUB);
     Sound_FadeOutBGM(0, 10);
 
     return context;
@@ -121,7 +121,7 @@ BOOL LakeGuardiansArrival_Update(void *param)
             break;
         }
 
-        Sound_SetSceneAndPlayBGM(SOUND_SCENE_18, SEQ_D_RYAYHY_sseq, 0);
+        Sound_SetSceneAndPlayBGM(SOUND_SCENE_18, SEQ_D_RYAYHY, 0);
         Sound_SetSceneAndPlayBGM(SOUND_SCENE_SUB_63, SEQ_NONE, 0);
         context->state = LAKE_GUARDIANS_ARRIVAL_STATE_REVEAL_GUARDIAN;
         break;
@@ -134,7 +134,7 @@ BOOL LakeGuardiansArrival_Update(void *param)
         break;
     case LAKE_GUARDIANS_ARRIVAL_STATE_WAIT_GUARDIAN_CRY:
         if (context->timer == sfxFrame[context->guardianIndex]) {
-            Sound_PlayEffect(SEQ_SE_PL_W392_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_W392);
         }
 
         if (context->timer == cryFrame[context->guardianIndex]) {

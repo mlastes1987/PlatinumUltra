@@ -60,8 +60,8 @@ static void _FieldMenuManager_ShowListMenuWithWidth(FieldMenuManager *menuManage
 static void _FieldMenuManager_AddListMenuEntry(FieldMenuManager *menuManager, u32 entryID, u32 altTextStringID, u32 entryIndex);
 static u32 CalcListMenuWidth(FieldMenuManager *menuManager);
 static void FieldMenuManager_InitListMenuTemplate(FieldMenuManager *menuManager);
-static void ListMenuPrintCallback(ListMenu *listMenu, u32 index, u8 yOffset);
-static void ListMenuCursorCallback(ListMenu *listMenu, u32 index, u8 onInit);
+static void ListMenuPrintCallback(ListMenu *listMenu, MenuSelection index, u8 yOffset);
+static void ListMenuCursorCallback(ListMenu *listMenu, MenuSelection index, u8 onInit);
 static void ListMenuSysTaskCallback(SysTask *sysTask, void *param);
 static void FieldMenuManager_DeleteWithListMenu(FieldMenuManager *menuManager);
 static void FieldMenuManager_PrintListMenuAltText(FieldMenuManager *menuManager, u16 entryID, u32 printerDelay);
@@ -253,7 +253,7 @@ static void MenuSysTaskCallback(SysTask *sysTask, void *param)
 
 void FieldMenuManager_DeleteWithMenu(FieldMenuManager *menuManager)
 {
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
     Menu_Free(menuManager->menu, NULL);
     Window_EraseStandardFrame(menuManager->menuTemplate.window, FALSE);
     Window_Remove(menuManager->menuTemplate.window);
@@ -413,7 +413,7 @@ static void FieldMenuManager_InitListMenuTemplate(FieldMenuManager *menuManager)
     menuManager->listMenuTemplate.parent = (void *)menuManager;
 }
 
-static void ListMenuPrintCallback(ListMenu *listMenu, u32 index, u8 yOffset)
+static void ListMenuPrintCallback(ListMenu *listMenu, MenuSelection index, u8 yOffset)
 {
     if (index == MENU_HEADER) {
         ListMenu_SetAltTextColors(listMenu, 3, 15, 4);
@@ -422,7 +422,7 @@ static void ListMenuPrintCallback(ListMenu *listMenu, u32 index, u8 yOffset)
     }
 }
 
-static void ListMenuCursorCallback(ListMenu *listMenu, u32 index, u8 onInit)
+static void ListMenuCursorCallback(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     u16 v2 = 0;
     u16 v3 = 0;
@@ -449,13 +449,13 @@ static void ListMenuSysTaskCallback(SysTask *sysTask, void *param)
         return;
     }
 
-    u32 selectedOption = ListMenu_ProcessInput(menuManager->listMenu);
+    MenuSelection selectedOption = ListMenu_ProcessInput(menuManager->listMenu);
     u16 cursorPos = menuManager->cursorPos;
 
     ListMenu_CalcTrueCursorPos(menuManager->listMenu, &menuManager->cursorPos);
 
     if (cursorPos != menuManager->cursorPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     if (JOY_REPEAT(PAD_KEY_UP) || JOY_REPEAT(PAD_KEY_DOWN) || JOY_REPEAT(PAD_KEY_LEFT) || JOY_REPEAT(PAD_KEY_RIGHT)) {
@@ -467,13 +467,13 @@ static void ListMenuSysTaskCallback(SysTask *sysTask, void *param)
         break;
     case MENU_CANCEL:
         if (menuManager->canExitWithB == TRUE) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             *menuManager->selectedOptionPtr = MENU_CANCEL;
             FieldMenuManager_DeleteWithListMenu(param);
         }
         break;
     default:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         *menuManager->selectedOptionPtr = selectedOption;
         FieldMenuManager_DeleteWithListMenu(param);
         break;
@@ -482,7 +482,7 @@ static void ListMenuSysTaskCallback(SysTask *sysTask, void *param)
 
 static void FieldMenuManager_DeleteWithListMenu(FieldMenuManager *menuManager)
 {
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
     ListMenu_Free(menuManager->listMenu, NULL, NULL);
     Window_EraseStandardFrame(menuManager->listMenuTemplate.window, FALSE);
     Window_Remove(&menuManager->menuWindow);

@@ -4,9 +4,9 @@
 #include <string.h>
 
 #include "constants/field_base_tiles.h"
+#include "constants/game_records.h"
 #include "constants/heap.h"
 #include "constants/narc.h"
-#include "generated/game_records.h"
 #include "generated/text_banks.h"
 
 #include "struct_defs/clear_game_player_info.h"
@@ -133,7 +133,7 @@ static BOOL FieldTask_DoClearGameSequence(FieldTask *task)
     } break;
     case 5:
         if (ClearGame_FieldMessageFinishedPrinting(clearGameStruct)) {
-            Sound_PlayEffect(SEQ_SE_DP_SAVE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_SAVE);
             clearGameStruct->delay = 18;
             (*state)++;
         }

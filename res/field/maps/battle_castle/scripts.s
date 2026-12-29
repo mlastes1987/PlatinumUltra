@@ -3,6 +3,7 @@
 #include "res/text/bank/menu_entries.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_castle_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleCastle_SingleAttendant
@@ -32,7 +33,7 @@ BattleCastle_HideBattleFrontierReporter:
     End
 
 BattleCastle_SingleAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -41,7 +42,7 @@ BattleCastle_SingleAttendant:
     End
 
 BattleCastle_MultiAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -183,7 +184,7 @@ BattleCastle_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleCastle_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 31, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_31, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleCastle_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleCastle_ErrorJoiningGroup
     GoTo BattleCastle_StartMultiChallenge
@@ -203,7 +204,7 @@ BattleCastle_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleCastle_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 31, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_31, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleCastle_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleCastle_ErrorBecomingLeader
     GoTo BattleCastle_StartMultiChallenge
@@ -276,7 +277,7 @@ BattleCastle_WalkIntoCorridor:
     CallIfEq VAR_BATTLE_CASTLE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_SINGLE, BattleCastle_WalkToCorridorSingleChallenge
     CallIfEq VAR_BATTLE_CASTLE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_DOUBLE, BattleCastle_WalkToCorridorDoubleChallenge
     CallIfEq VAR_BATTLE_CASTLE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_MULTI, BattleCastle_WalkToCorridorMultiChallenge
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    PlaySE SEQ_SE_DP_KAIDAN2
     GoTo BattleCastle_StartChallenge
     End
 
@@ -454,8 +455,8 @@ BattleCastle_SaveGame:
     ShowSavingIcon
     TrySaveGame VAR_RESULT
     HideSavingIcon
-    PlaySE SEQ_SE_DP_SAVE_sseq
-    WaitSE SEQ_SE_DP_SAVE_sseq
+    PlaySE SEQ_SE_DP_SAVE
+    WaitSE SEQ_SE_DP_SAVE
     Return
 
 BattleCastle_OnFrame_DidntSaveBeforeQuit:
@@ -480,7 +481,7 @@ BattleCastle_EarnedSilverPrint:
     Message BattleCastle_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleCastle_Text_SinglePrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_CASTLE_PRINT_STATE, 2
     Return
@@ -489,7 +490,7 @@ BattleCastle_EarnedGoldPrint:
     Message BattleCastle_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleCastle_Text_GoldPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_CASTLE_PRINT_STATE, 4
     CallCommonScript CommonScript_CheckObtainedAllGoldPrints

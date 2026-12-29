@@ -4,6 +4,7 @@
 #include "res/field/maps/locals/battle_hall.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_hall_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleHall_SingleAttendant
@@ -165,7 +166,7 @@ BattleHall_SetWinstonAsFan:
     Return
 
 BattleHall_SingleAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -174,7 +175,7 @@ BattleHall_SingleAttendant:
     End
 
 BattleHall_MultiAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -330,7 +331,7 @@ BattleHall_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleHall_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 30, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_30, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleHall_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleHall_ErrorJoiningGroup
     GoTo BattleHall_StartMultiChallenge
@@ -350,7 +351,7 @@ BattleHall_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleHall_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 30, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_30, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleHall_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleHall_ErrorBecomingLeader
     GoTo BattleHall_StartMultiChallenge
@@ -396,7 +397,7 @@ BattleHall_WalkIntoCorridor:
     CallIfEq VAR_BATTLE_HALL_CHALLENGE_TYPE, FRONTIER_CHALLENGE_SINGLE, BattleHall_WalkToCorridorSingleChallenge
     CallIfEq VAR_BATTLE_HALL_CHALLENGE_TYPE, FRONTIER_CHALLENGE_DOUBLE, BattleHall_WalkToCorridorDoubleChallenge
     CallIfEq VAR_BATTLE_HALL_CHALLENGE_TYPE, FRONTIER_CHALLENGE_MULTI, BattleHall_WalkToCorridorMultiChallenge
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    PlaySE SEQ_SE_DP_KAIDAN2
     GoTo BattleHall_StartChallenge
     End
 
@@ -582,8 +583,8 @@ BattleHall_SaveGame:
     ShowSavingIcon
     TrySaveGame VAR_RESULT
     HideSavingIcon
-    PlaySE SEQ_SE_DP_SAVE_sseq
-    WaitSE SEQ_SE_DP_SAVE_sseq
+    PlaySE SEQ_SE_DP_SAVE
+    WaitSE SEQ_SE_DP_SAVE
     Return
 
 BattleHall_OnFrame_DidntSaveBeforeQuit:
@@ -608,7 +609,7 @@ BattleHall_EarnedSilverPrint:
     Message BattleHall_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleHall_Text_SilverPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_HALL_PRINT_STATE, 2
     Return
@@ -617,7 +618,7 @@ BattleHall_EarnedGoldPrint:
     Message BattleHall_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleHall_Text_GoldPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_HALL_PRINT_STATE, 4
     CallCommonScript CommonScript_CheckObtainedAllGoldPrints
@@ -676,7 +677,7 @@ BattleHall_BugCatcher:
     End
 
 BattleHall_RecordKeeper:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfUnset FLAG_SPOKEN_TO_BATTLE_HALL_RECORD_KEEPER, BattleHall_RecordKeeperIntro
@@ -687,7 +688,7 @@ BattleHall_RecordKeeper:
     BufferPlayerName 0
     Message BattleHall_Text_StreakRecordIsX
     Message BattleHall_Text_BPRewardForStreak
-    PlayFanfare SEQ_PL_POINTGET3_sseq
+    PlayFanfare SEQ_PL_POINTGET3
     Message BattleHall_Text_PlayerReceivedBP
     WaitFanfare
     GoTo BattleHall_RecordKeeperEnd
@@ -724,7 +725,7 @@ BattleHall_RecordKeeperEnd:
     End
 
 BattleHall_SerenaWinston:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GetPlayerGender VAR_RESULT
@@ -800,7 +801,7 @@ BattleHall_WinstonEnd:
     End
 
 BattleHall_WinstonSerena:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GetPlayerGender VAR_RESULT
@@ -876,7 +877,7 @@ BattleHall_SerenaEnd:
     End
 
 BattleHall_MajorNPC:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferPlayerName 0

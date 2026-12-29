@@ -5,7 +5,7 @@
 
 #include "constants/heap.h"
 #include "constants/start_menu.h"
-#include "generated/traps.h"
+#include "constants/traps.h"
 
 #include "field/field_system.h"
 #include "overlay005/sprite_resource_manager.h"
@@ -157,15 +157,15 @@ static const WindowTemplate sYesNoWindowTemplate = {
 // clang-format off
 static const struct {
     u32 bankEntry;
-    uPtr callback;
+    MenuSelection callback;
 } sUndergroundMenuOptions[] = {
-    [UNDERGROUND_START_MENU_OPTION_TRAPS]     = { .bankEntry = UndergroundCommon_Text_Traps,          .callback = (uPtr)UndergroundMenu_OpenTrapsMenu      },
-    [UNDERGROUND_START_MENU_OPTION_SPHERES]   = { .bankEntry = UndergroundCommon_Text_Spheres,        .callback = (uPtr)UndergroundMenu_OpenSpheresMenu    },
-    [UNDERGROUND_START_MENU_OPTION_GOODS]     = { .bankEntry = UndergroundCommon_Text_Goods,          .callback = (uPtr)UndergroundMenu_OpenGoodsMenu      },
-    [UNDERGROUND_START_MENU_OPTION_TREASURES] = { .bankEntry = UndergroundCommon_Text_Treasures,      .callback = (uPtr)UndergroundMenu_OpenTreasuresMenu  },
-    [UNDERGROUND_START_MENU_OPTION_TRAINER]   = { .bankEntry = UndergroundCommon_Text_PlayerTemplate, .callback = (uPtr)UndergroundMenu_OpenTrainerRecords },
-    [UNDERGROUND_START_MENU_OPTION_GO_UP]     = { .bankEntry = UndergroundCommon_Text_GoUp,           .callback = (uPtr)UndergroundMenu_GoUpCallback       },
-    [UNDERGROUND_START_MENU_OPTION_CLOSE]     = { .bankEntry = UndergroundCommon_Text_Close,          .callback = (uPtr)UndergroundMenu_CloseCallback      }
+    [UNDERGROUND_START_MENU_OPTION_TRAPS]     = { .bankEntry = UndergroundCommon_Text_Traps,          .callback = (MenuSelection)UndergroundMenu_OpenTrapsMenu      },
+    [UNDERGROUND_START_MENU_OPTION_SPHERES]   = { .bankEntry = UndergroundCommon_Text_Spheres,        .callback = (MenuSelection)UndergroundMenu_OpenSpheresMenu    },
+    [UNDERGROUND_START_MENU_OPTION_GOODS]     = { .bankEntry = UndergroundCommon_Text_Goods,          .callback = (MenuSelection)UndergroundMenu_OpenGoodsMenu      },
+    [UNDERGROUND_START_MENU_OPTION_TREASURES] = { .bankEntry = UndergroundCommon_Text_Treasures,      .callback = (MenuSelection)UndergroundMenu_OpenTreasuresMenu  },
+    [UNDERGROUND_START_MENU_OPTION_TRAINER]   = { .bankEntry = UndergroundCommon_Text_PlayerTemplate, .callback = (MenuSelection)UndergroundMenu_OpenTrainerRecords },
+    [UNDERGROUND_START_MENU_OPTION_GO_UP]     = { .bankEntry = UndergroundCommon_Text_GoUp,           .callback = (MenuSelection)UndergroundMenu_GoUpCallback       },
+    [UNDERGROUND_START_MENU_OPTION_CLOSE]     = { .bankEntry = UndergroundCommon_Text_Close,          .callback = (MenuSelection)UndergroundMenu_CloseCallback      }
 };
 // clang-format on
 
@@ -455,7 +455,7 @@ BOOL UndergroundInventory_TryAddGoodBag(enum Good goodID)
 
 void UndergroundMenu_Start(ExitCallback exitCallback, FieldSystem *fieldSystem)
 {
-    Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
     UndergroundMan_SetStoredPosKey(UNDERGROUND_STORED_POS_KEY_START_MENU);
 
     UndergroundMenu *menu = Heap_Alloc(HEAP_ID_FIELD1, sizeof(UndergroundMenu));
@@ -626,7 +626,7 @@ static BOOL UndergroundMenu_HandleStartMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
     u16 prevPos = Menu_GetCursorPos(menu->menu);
-    menu->startMenuInput = Menu_ProcessInputWithSound(menu->menu, SEQ_SE_DP_SELECT78_sseq);
+    menu->startMenuInput = Menu_ProcessInputWithSound(menu->menu, SEQ_SE_DP_SELECT78);
     menu->menuCursorPos = Menu_GetCursorPos(menu->menu);
 
     if (prevPos != menu->menuCursorPos) {
@@ -796,7 +796,7 @@ void UndergroundMenu_RemoveSelectedTrap(enum Trap trapID)
     }
 }
 
-void UndergroundMenu_PrintTrapDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintTrapDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getTrap = menu->getItem;
@@ -928,20 +928,20 @@ static BOOL UndergroundMenu_HandleTrapSelectedMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
 
     if (prevPos != menu->itemSelectedMenuPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         UndergroundMenu_CloseItemSelectedMenu(menu);
         UndergroundMenu_OpenTrapsMenu(menu);
         menu->state = UNDERGROUND_MENU_STATE_TRAPS;
@@ -951,10 +951,10 @@ static BOOL UndergroundMenu_HandleTrapSelectedMenu(SysTask *sysTask, void *data)
 
         if (input == UNDERGROUND_MENU_OPTION_BURY) {
             Underground_SendPlacedTrap(UndergroundMenu_GetTrapAtSlot(ctx->selectedSlot, menu));
-            Sound_PlayEffect(SEQ_SE_PL_SUTYA2_sseq_2);
+            Sound_PlayEffect(SEQ_SE_DP_SUTYA);
             menu->state = UNDERGROUND_MENU_STATE_CLOSE_LEAVE_PAUSED;
         } else if (input == UNDERGROUND_MENU_OPTION_TRASH) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
 
             UndergroundMenu_RemoveSelectedTrap(ctx->selectedID);
             UndergroundTextPrinter_SetUndergroundTrapNameWithIndex(UndergroundMan_GetCommonTextPrinter(), 2, ctx->selectedID);
@@ -976,7 +976,7 @@ void UndergroundMenu_RemoveSelectedSphere(enum SphereType sphereType)
     Underground_RemoveSphereAtSlot(ctx->underground, ctx->selectedSlot);
 }
 
-static void UndergroundMenu_PrintSphereDescription(ListMenu *listMenu, u32 index, u8 onInit)
+static void UndergroundMenu_PrintSphereDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getSphereType = menu->getItem;
@@ -1103,20 +1103,20 @@ static BOOL UndergroundMenu_HandleSphereSelectedMenu(SysTask *sysTask, void *dat
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
 
     if (prevPos != menu->itemSelectedMenuPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         UndergroundMenu_CloseItemSelectedMenu(menu);
         UndergroundMenu_OpenSpheresMenu(menu);
         menu->state = UNDERGROUND_MENU_STATE_SPHERES;
@@ -1132,7 +1132,7 @@ static BOOL UndergroundMenu_HandleSphereSelectedMenu(SysTask *sysTask, void *dat
             UndergroundTextPrinter_EraseMessageBoxWindow(UndergroundMan_GetItemNameTextPrinter());
             Spheres_TryBurySphere(ctx->selectedID, UndergroundMenu_GetSphereSizeAtSlot(ctx->selectedSlot, menu), x, z);
         } else if (input == UNDERGROUND_MENU_OPTION_TRASH) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             UndergroundMenu_RemoveSelectedSphere(ctx->selectedID);
             UndergroundTextPrinter_SetUndergroundItemName(UndergroundMan_GetCommonTextPrinter(), 2, ctx->selectedID);
             UndergroundTextPrinter_PrintText(UndergroundMan_GetCommonTextPrinter(), UndergroundCommon_Text_ThrewAwayTheItem, FALSE, NULL);
@@ -1148,7 +1148,7 @@ static BOOL UndergroundMenu_HandleSphereSelectedMenu(SysTask *sysTask, void *dat
     return TRUE;
 }
 
-void UndergroundMenu_PrintTreasureDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintTreasureDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getTreasure = menu->getItem;
@@ -1271,20 +1271,20 @@ static BOOL UndergroundMenu_HandleTreasureSelectedMenu(SysTask *sysTask, void *d
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
 
     if (prevPos != menu->itemSelectedMenuPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         UndergroundMenu_CloseItemSelectedMenu(menu);
         UndergroundMenu_OpenTreasuresMenu(menu);
         menu->state = UNDERGROUND_MENU_STATE_TREASURES;
@@ -1296,7 +1296,7 @@ static BOOL UndergroundMenu_HandleTreasureSelectedMenu(SysTask *sysTask, void *d
             int item = Underground_ConvertTreasureToBagItem(ctx->selectedID);
             Bag *bag = SaveData_GetBag(menu->fieldSystem->saveData);
 
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
 
             if (Bag_TryAddItem(bag, item, 1, HEAP_ID_FIELD1)) {
                 Underground_RemoveTreasureAtSlot(ctx->underground, ctx->selectedSlot);
@@ -1312,7 +1312,7 @@ static BOOL UndergroundMenu_HandleTreasureSelectedMenu(SysTask *sysTask, void *d
                 UndergroundTextPrinter_PrintText(UndergroundMan_GetCommonTextPrinter(), UndergroundCommon_Text_BagIsFullCouldntPutAway, FALSE, NULL);
             }
         } else if (input == UNDERGROUND_MENU_OPTION_TRASH) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             Underground_RemoveTreasureAtSlot(ctx->underground, ctx->selectedSlot);
 
             UndergroundTextPrinter_SetUndergroundItemName(UndergroundMan_GetCommonTextPrinter(), 2, ctx->selectedID);
@@ -1360,7 +1360,7 @@ static void UndergroundMenu_ConfirmReturnToSurface(SysTask *sysTask, void *data)
 static void UndergroundMenu_CheckForReturnYesNo(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
-    int result = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
 
     if (result == MENU_NOTHING_CHOSEN) {
         return;
@@ -1418,7 +1418,7 @@ static void UndergroundMenu_ConfirmThrowAwayFlag(UndergroundMenu *menu)
 
 static void UndergroundMenu_CheckForThrowAwayYesNo(UndergroundMenu *menu)
 {
-    int input = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
+    MenuSelection input = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
 
     if (input == MENU_NOTHING_CHOSEN) {
         return;
@@ -1500,7 +1500,7 @@ static void UndergroundMenu_MainHoldingFlag(SysTask *sysTask, void *data)
     }
 }
 
-void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getGood = menu->getItem;
@@ -1516,7 +1516,7 @@ void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, u32 index, u8 onIn
     UndergroundTextPrinter_PrintTextInstant(UndergroundMan_GetItemNameTextPrinter(), bankEntry, FALSE, NULL);
 }
 
-static void UndergroundMenu_ColorPlacedGoods(ListMenu *listMenu, u32 index, u8 yOffset)
+static void UndergroundMenu_ColorPlacedGoods(ListMenu *listMenu, MenuSelection index, u8 yOffset)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     Underground *underground = SaveData_GetUnderground(FieldSystem_GetSaveData(menu->fieldSystem));
@@ -1632,7 +1632,7 @@ static BOOL UndergroundMenu_HandleGoodsMenu(SysTask *sysTask, void *data)
         UndergroundMenu_UpdateScrollPrompts(menu, listPos, ListMenu_GetAttribute(menu->itemListMenu->listMenu, LIST_MENU_COUNT), UNDERGROUND_MENU_MAX_DISPLAY);
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         UndergroundMenu_ReturnToStartMenu(menu);
         break;
     default:
@@ -1659,20 +1659,20 @@ static BOOL UndergroundMenu_HandleGoodSelectedMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
 
     if (prevPos != menu->itemSelectedMenuPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         UndergroundMenu_CloseItemSelectedMenu(menu);
         UndergroundMenu_OpenGoodsMenu(menu);
         menu->state = UNDERGROUND_MENU_STATE_GOODS;
@@ -1681,7 +1681,7 @@ static BOOL UndergroundMenu_HandleGoodSelectedMenu(SysTask *sysTask, void *data)
         UndergroundMenu_CloseItemSelectedMenu(menu);
 
         if (input == UNDERGROUND_MENU_OPTION_TRASH) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             Underground_RemoveGoodAtSlotBag(ctx->underground, ctx->selectedSlot);
             UndergroundTextPrinter_SetGoodNameWithIndex(UndergroundMan_GetCommonTextPrinter(), 2, ctx->selectedID);
             UndergroundTextPrinter_PrintText(UndergroundMan_GetCommonTextPrinter(), UndergroundCommon_Text_ThrewAwayTheItem, FALSE, NULL);

@@ -79,7 +79,7 @@ void MoveTutorManager_AddMenuEntry(MoveTutorManager *moveTutorManager, u32 strin
 static void MoveTutorManager_ShowMoveSelectionMenu(MoveTutorManager *moveTutorManager);
 static void _MoveTutorManager_AddMenuEntry(MoveTutorManager *moveTutorManager, u32 stringEntryID, u32 param2, u32 index);
 static void MoveTutorManager_InitMenuTemplate(MoveTutorManager *moveTutorManager);
-static void MoveSelectionMenuCursorCallback(ListMenu *moveTutorManager, u32 index, u8 onInit);
+static void MoveSelectionMenuCursorCallback(ListMenu *moveTutorManager, MenuSelection index, u8 onInit);
 static void SysTaskCallback(SysTask *sysTask, void *moveTutorManager);
 static void MoveTutorManager_Delete(MoveTutorManager *moveTutorManager);
 
@@ -505,7 +505,7 @@ static void MoveTutorManager_InitMenuTemplate(MoveTutorManager *moveTutorManager
     moveTutorManager->menuTemplate.parent = (void *)moveTutorManager;
 }
 
-static void MoveSelectionMenuCursorCallback(ListMenu *listMenu, u32 index, u8 onInit)
+static void MoveSelectionMenuCursorCallback(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     MoveTutorManager *moveTutorManager = (MoveTutorManager *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
 }
@@ -523,13 +523,13 @@ static void SysTaskCallback(SysTask *sysTask, void *_moveTutorManager)
         return;
     }
 
-    u32 selectedEntry = ListMenu_ProcessInput(moveTutorManager->moveSelectionMenu);
+    MenuSelection selectedEntry = ListMenu_ProcessInput(moveTutorManager->moveSelectionMenu);
     u16 previousCursorPos = moveTutorManager->cursorPos;
 
     ListMenu_CalcTrueCursorPos(moveTutorManager->moveSelectionMenu, &moveTutorManager->cursorPos);
 
     if (previousCursorPos != moveTutorManager->cursorPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     switch (selectedEntry) {
@@ -537,14 +537,14 @@ static void SysTaskCallback(SysTask *sysTask, void *_moveTutorManager)
         break;
     case MENU_CANCEL:
         if (moveTutorManager->canExitWithB == TRUE) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             *moveTutorManager->selectedOptionPtr = MENU_CANCEL;
 
             MoveTutorManager_Delete(moveTutorManager);
         }
         break;
     default: // Player selected a move
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         *moveTutorManager->selectedOptionPtr = selectedEntry;
         MoveTutorManager_Delete(moveTutorManager);
         break;
@@ -553,7 +553,7 @@ static void SysTaskCallback(SysTask *sysTask, void *_moveTutorManager)
 
 static void MoveTutorManager_Delete(MoveTutorManager *moveTutorManager)
 {
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
     ListMenu_Free(moveTutorManager->moveSelectionMenu, NULL, NULL);
     Window_EraseStandardFrame(moveTutorManager->menuTemplate.window, FALSE);
     Window_Remove(&moveTutorManager->moveSelectWindow);

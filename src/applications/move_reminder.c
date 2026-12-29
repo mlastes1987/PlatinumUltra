@@ -127,8 +127,8 @@ static void MoveReminder_DrawMovesInfo(MoveReminderController *controller);
 static void MoveReminder_DrawLabelText(MoveReminderController *controller);
 static void MoveReminder_InitListMenu(MoveReminderController *controller);
 static void MoveReminder_FreeListMenu(MoveReminderController *controller);
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit);
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 move, u8 yOffset);
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit);
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection move, u8 yOffset);
 static void MoveReminder_DrawBattleMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawContestMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawAppealPointHearts(MoveReminderController *controller, u16 move);
@@ -848,7 +848,7 @@ static int MoveReminder_State_Init(MoveReminderController *controller)
 static int MoveReminder_State_ProcessMainInput(MoveReminderController *controller)
 {
     if (JOY_NEW(PAD_KEY_LEFT | PAD_KEY_RIGHT)) {
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         controller->data->showingContest ^= 1;
         MoveReminder_DrawMovesInfo(controller);
         return MOVE_REMINDER_STATE_PROCESS_MAIN_INPUT;
@@ -856,7 +856,7 @@ static int MoveReminder_State_ProcessMainInput(MoveReminderController *controlle
 
     u16 prevListPos, prevCursorPos;
     ListMenu_GetListAndCursorPos(controller->listMenu, &prevListPos, &prevCursorPos);
-    u32 input = ListMenu_ProcessInput(controller->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(controller->listMenu);
     ListMenu_GetListAndCursorPos(controller->listMenu, &controller->data->listPos, &controller->data->cursorPos);
     MoveReminder_Scroll(controller, prevListPos, controller->data->listPos);
 
@@ -871,7 +871,7 @@ static int MoveReminder_State_ProcessMainInput(MoveReminderController *controlle
         break;
 
     case MENU_CANCEL:
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         MoveReminder_DrawMoveSelector(controller, controller->data->cursorPos, 1);
         MoveReminder_HideScrollArrows(controller);
         MoveReminder_SetMessageBoxText(controller, MOVE_REMINDER_STR_ASK_GIVE_UP_TEACHING_MON);
@@ -880,7 +880,7 @@ static int MoveReminder_State_ProcessMainInput(MoveReminderController *controlle
         return MOVE_REMINDER_STATE_PRINT_MESSAGE_BOX_TEXT;
 
     default:
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         MoveReminder_DrawMoveSelector(controller, controller->data->cursorPos, 1);
         MoveReminder_HideScrollArrows(controller);
         if (MoveReminder_GetEmptyMoveSlot(controller) < LEARNED_MOVES_MAX) {
@@ -1117,12 +1117,12 @@ static void MoveReminder_FreeListMenu(MoveReminderController *controller)
     StringList_Free(controller->stringList);
 }
 
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit)
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit)
 {
     MoveReminderController *controller = (MoveReminderController *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
     if (onInit != TRUE) {
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
     }
 
     if (controller->data->showingContest == 0) {
@@ -1132,7 +1132,7 @@ static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onI
     }
 }
 
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     return;
 }
@@ -1331,15 +1331,15 @@ static BOOL MoveReminder_TextPrinterCallback(TextPrinterTemplate *printer, u16 p
         return Sound_IsBGMPausedByFanfare();
 
     case 3:
-        Sound_PlayEffect(SEQ_SE_DP_KON_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_KON);
         break;
 
     case 4:
-        Sound_PlayFanfare(SEQ_FANFA1_sseq);
+        Sound_PlayFanfare(SEQ_FANFA1);
         break;
 
     case 5:
-        return Sound_IsEffectPlaying(SEQ_SE_DP_KON_sseq);
+        return Sound_IsEffectPlaying(SEQ_SE_DP_KON);
     }
 
     return FALSE;

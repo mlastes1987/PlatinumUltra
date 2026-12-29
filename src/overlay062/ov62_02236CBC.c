@@ -20,13 +20,13 @@
 #include "math_util.h"
 #include "narc.h"
 #include "palette.h"
+#include "recorded_trainer_profile.h"
 #include "sound_playback.h"
 #include "sprite.h"
 #include "sprite_system.h"
 #include "system_vars.h"
 #include "touch_screen.h"
 #include "unk_02012744.h"
-#include "unk_02030A80.h"
 #include "unk_0208B284.h"
 #include "vars_flags.h"
 
@@ -177,13 +177,13 @@ static void ov62_02236E14(UnkStruct_0208C06C *param0)
         int v12 = 14;
         int v13 = 9;
         int v14 = 10;
-        int v15 = sub_02030BAC(param0->unk_88C[0]);
+        int gender = RecordedTrainerProfile_GetGender(param0->unk_88C[0]);
 
         v3 = param0->unk_14.unk_04;
         v4 = param0->unk_14.unk_08;
         v5 = param0->unk_14.unk_14;
 
-        if (v15 != 0) {
+        if (gender != GENDER_MALE) {
             v11 = 15;
             v12 = 16;
         }
@@ -597,7 +597,7 @@ static BOOL ov62_02237884(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         ov62_022315C8(&v0->unk_D4, &v0->unk_D8, 0);
         ov62_02231560(&v0->unk_D4, &v0->unk_D8, 0, 0, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1, 0);
-        Sound_PlayEffect(SEQ_SE_PL_BREC20_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC20);
         param0->unk_08++;
     } else {
         v0 = param0->unk_860;
@@ -621,7 +621,7 @@ static BOOL ov62_02237884(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_02231454(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         ov62_02234314();
         Bg_SetPriority(BG_LAYER_SUB_2, 2);
@@ -676,7 +676,7 @@ static BOOL ov62_02237AC0(UnkStruct_0208C06C *param0)
 
         if (v3) {
             if ((v1 > 10 * 8) && (v1 < 22 * 8) && (v2 > 19 * 8) && (v2 < 22 * 8)) {
-                Sound_PlayEffect(SEQ_SE_PL_BREC57_sseq);
+                Sound_PlayEffect(SEQ_SE_PL_BREC57);
                 ov62_0222FB60(param0, 2);
             }
         }
@@ -692,7 +692,7 @@ static BOOL ov62_02237B00(UnkStruct_0208C06C *param0)
     switch (param0->unk_08) {
     case 0:
         if (v0->unk_00 == 0) {
-            Sound_PlayEffect(SEQ_SE_PL_BREC21_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC21);
         }
         if (v0->unk_00 != 16) {
             v0->unk_00 += 2;
@@ -724,7 +724,7 @@ static BOOL ov62_02237B00(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     case 3:
-        ov62_0222F824(1);
+        ov62_0222F824(DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);

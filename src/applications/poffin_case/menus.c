@@ -23,9 +23,9 @@
 
 #define POFFIN_LIST_VIEW_HEIGHT 6
 
-static void DummyCallback(ListMenu *menu, u32 unused, u8 unused2);
-static void UpdateSelectedPoffin(ListMenu *menu, u32 index, u8 onInit);
-static void PlaySound(ListMenu *menu, u32 index, u8 onInit);
+static void DummyCallback(ListMenu *menu, MenuSelection unused, u8 unused2);
+static void UpdateSelectedPoffin(ListMenu *menu, MenuSelection index, u8 onInit);
+static void PlaySound(ListMenu *menu, MenuSelection index, u8 onInit);
 
 static const ListMenuTemplate sPoffinMenuTemplate = {
     .choices = NULL,
@@ -245,7 +245,7 @@ void PoffinManager_UpdateFilterButton(PoffinManager *app, u8 poffinType, u8 butt
 
 void PoffinManager_UpdatePoffinFilter(PoffinManager *app, u8 poffinType)
 {
-    Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_BUTTON9);
 
     if (app->buttonHeld != 0xffff) {
         if (poffinType == app->flavorFilter) {
@@ -299,17 +299,17 @@ static void PoffinManager_UpdateFlavorSprites(PoffinManager *app, PoffinCaseAppI
     }
 }
 
-static void DummyCallback(ListMenu *menu, u32 unused, u8 unused2)
+static void DummyCallback(ListMenu *menu, MenuSelection unused, u8 unused2)
 {
     ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 }
 
-static void UpdateSelectedPoffin(ListMenu *menu, u32 index, u8 onInit)
+static void UpdateSelectedPoffin(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     PoffinManager *app = (PoffinManager *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
     if (!onInit) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     u16 listPos, cursorPos;
@@ -387,10 +387,10 @@ void PoffinManager_FreeActionMenu(PoffinManager *app)
     app->actionList = NULL;
 }
 
-static void PlaySound(ListMenu *menu, u32 index, u8 onInit)
+static void PlaySound(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     if (!onInit) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }
 

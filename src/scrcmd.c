@@ -7,6 +7,7 @@
 #include "constants/accessories.h"
 #include "constants/battle.h"
 #include "constants/battle_frontier.h"
+#include "constants/communication.h"
 #include "constants/daycare.h"
 #include "constants/field/dynamic_map_features.h"
 #include "constants/field/window.h"
@@ -16,7 +17,6 @@
 #include "constants/scrcmd.h"
 #include "constants/species.h"
 #include "constants/string.h"
-#include "generated/comm_club_ret_codes.h"
 #include "generated/first_arrival_to_zones.h"
 #include "generated/journal_location_events.h"
 #include "generated/movement_actions.h"
@@ -1769,7 +1769,7 @@ static BOOL ScriptContext_WaitForYesNoResult(ScriptContext *ctx)
     Menu **menu = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_UI_CONTROL);
     u16 *destVar = FieldSystem_GetVarPointer(fieldSystem, ctx->data[0]);
 
-    u32 result = Menu_ProcessInputAndHandleExit(*menu, HEAP_ID_FIELD1);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(*menu, HEAP_ID_FIELD1);
 
     if (result == MENU_NOTHING_CHOSEN) {
         return FALSE;
@@ -3716,8 +3716,8 @@ static BOOL ScrCmd_SetPlayerBike(ScriptContext *ctx)
     u8 rideBike = ScriptContext_ReadByte(ctx);
 
     if (rideBike == TRUE) {
-        FieldBGM_SetOverride(ctx->fieldSystem, SEQ_BICYCLE_sseq);
-        FieldBGM_TryFadeOut(ctx->fieldSystem, SEQ_BICYCLE_sseq, 1);
+        FieldBGM_SetOverride(ctx->fieldSystem, SEQ_BICYCLE);
+        FieldBGM_TryFadeOut(ctx->fieldSystem, SEQ_BICYCLE, 1);
         PlayerAvatar_SetTransitionState(ctx->fieldSystem->playerAvatar, PLAYER_TRANSITION_CYCLING);
         PlayerAvatar_RequestChangeState(ctx->fieldSystem->playerAvatar);
     } else {
@@ -3732,7 +3732,7 @@ static BOOL ScrCmd_SetPlayerBike(ScriptContext *ctx)
 
 static BOOL ScrCmd_SetCyclingBGM(ScriptContext *ctx)
 {
-    FieldBGM_SetOverride(ctx->fieldSystem, SEQ_BICYCLE_sseq_1);
+    FieldBGM_SetOverride(ctx->fieldSystem, SEQ_PL_BICYCLE);
     return FALSE;
 }
 

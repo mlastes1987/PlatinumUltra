@@ -123,7 +123,7 @@ typedef struct UnkStruct_ov10_0221FB28_t {
     Menu *unk_BB4;
     void *unk_BB8;
     int unk_BBC;
-    int unk_BC0;
+    int unk_BC0; // Result code?
     BOOL unk_BC4;
 };
 
@@ -488,7 +488,7 @@ static void ov10_0221F930(UnkStruct_ov10_0221FB28 *param0)
         param0->unk_BB0 = 4;
         break;
     case 4: {
-        u32 v0 = Menu_ProcessInputAndHandleExit(param0->unk_BB4, param0->trainerIntroData->heapID);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_BB4, param0->trainerIntroData->heapID);
 
         switch (v0) {
         case MENU_YES:
@@ -638,10 +638,10 @@ static u8 ov10_0221FD00(UnkStruct_ov10_0221FB28 *param0)
         ov10_02221004();
         {
             BOOL v0;
-            int v1;
+            int resultCode;
 
-            v0 = sub_0202F330(param0->trainerIntroData->dto->saveData, param0->trainerIntroData->heapID, &v1, 0);
-            param0->unk_BC0 = v1;
+            v0 = sub_0202F330(param0->trainerIntroData->dto->saveData, param0->trainerIntroData->heapID, &resultCode, 0);
+            param0->unk_BC0 = resultCode;
         }
         {
             int v2;
@@ -750,9 +750,9 @@ static u8 ov10_02220014(UnkStruct_ov10_0221FB28 *param0)
 
     if (param0->unk_B76 == 0) {
         if (param0->trainerIntroData->mode == 1) {
-            Sound_PlayEffect(SEQ_SE_DP_VSDEMO01_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_VSDEMO01);
         } else {
-            Sound_PlayEffect(SEQ_SE_DP_GASHIN_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_GASHIN);
         }
     }
 
@@ -819,7 +819,7 @@ static u8 ov10_02220228(UnkStruct_ov10_0221FB28 *param0)
     }
 
     if (param0->unk_B76 == 0) {
-        Sound_PlayEffect(SEQ_SE_DP_VSDEMO05_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_VSDEMO05);
     }
 
     Bg_ScheduleScroll(param0->unk_0C, 3, 1, 16);
@@ -888,7 +888,7 @@ static u8 ov10_022203BC(UnkStruct_ov10_0221FB28 *param0)
     ov10_02221440(param0, 3, Unk_ov10_02222A7C[param0->unk_B76][1], 0);
 
     if (param0->unk_B76 == 0) {
-        Sound_PlayEffect(SEQ_SE_DP_DODON_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DODON);
     }
 
     if (param0->unk_B76 == 5) {
@@ -916,7 +916,7 @@ static u8 ov10_022204C0(UnkStruct_ov10_0221FB28 *param0)
     ov10_02221440(param0, 3, -Unk_ov10_02222A7C[param0->unk_B76][1], 0);
 
     if (param0->unk_B76 == 0) {
-        Sound_PlayEffect(SEQ_SE_DP_DODON_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DODON);
     }
 
     if (param0->unk_B76 == 5) {
@@ -960,7 +960,7 @@ static u8 ov10_02220604(UnkStruct_ov10_0221FB28 *param0)
 
 static u8 ov10_02220698(UnkStruct_ov10_0221FB28 *param0)
 {
-    Sound_PlayEffect(SEQ_SE_DP_VSDEMO06_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_VSDEMO06);
     ManagedSprite_SetDrawFlag(param0->unk_198[12], 1);
     ManagedSprite_SetDrawFlag(param0->unk_198[13], 1);
     ManagedSprite_SetAnim(param0->unk_198[12], 0);
@@ -970,7 +970,7 @@ static u8 ov10_02220698(UnkStruct_ov10_0221FB28 *param0)
 
 static u8 ov10_022206D8(UnkStruct_ov10_0221FB28 *param0)
 {
-    Sound_PlayEffect(SEQ_SE_DP_VSDEMO06_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_VSDEMO06);
     ManagedSprite_SetDrawFlag(param0->unk_198[12], 1);
     param0->unk_B75 = 64;
     return 1;
@@ -1011,7 +1011,7 @@ static u8 ov10_02220700(UnkStruct_ov10_0221FB28 *param0)
 
         if (v0 == 2) {
             MessageLoader_GetString(param0->unk_BA0, 6, param0->unk_BA8);
-            Sound_PlayEffect(SEQ_SE_DP_SAVE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_SAVE);
         } else if (v0 == 3) {
             MessageLoader_GetString(param0->unk_BA0, 7, param0->unk_BA8);
         } else {
@@ -1094,7 +1094,7 @@ static u8 ov10_0222094C(UnkStruct_ov10_0221FB28 *param0)
     }
 
     PaletteData_SelectAll(param0->unk_08, 1);
-    Sound_PlayEffect(SEQ_SE_DP_VSDEMO07_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_VSDEMO07);
     param0->unk_B75 = 64;
     return 1;
 }
@@ -1102,7 +1102,7 @@ static u8 ov10_0222094C(UnkStruct_ov10_0221FB28 *param0)
 static u8 ov10_022209E0(UnkStruct_ov10_0221FB28 *param0)
 {
     if (param0->unk_B76 == 0) {
-        Sound_PlayEffect(SEQ_SE_DP_VSDEMO05_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_VSDEMO05);
     }
 
     if (param0->unk_B76 == 16) {
@@ -2368,7 +2368,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
         Heap_Free(opponentName1);
     } else {
         switch (CommManager_GetCommType()) {
-        case 1:
+        case COMM_TYPE_SINGLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2377,7 +2377,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 2:
+        case COMM_TYPE_DOUBLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2386,7 +2386,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventDoubleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 3:
+        case COMM_TYPE_MIX_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2395,7 +2395,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventMixSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 4:
+        case COMM_TYPE_MULTI_BATTLE_1:
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
             opponentName2 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2434,11 +2434,11 @@ static void ov10_022229D4(UnkStruct_ov10_0221FB28 *param0)
 
 static BOOL ov10_02222A08(UnkStruct_ov10_0221FB28 *param0)
 {
-    if ((param0->trainerIntroData->dto->saveData == NULL) || (BattleRecording_Exists() == 0)) {
-        return 0;
+    if (param0->trainerIntroData->dto->saveData == NULL || !BattleRecording_Exists()) {
+        return FALSE;
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void ov10_02222A28(UnkStruct_ov10_0221FB28 *param0)

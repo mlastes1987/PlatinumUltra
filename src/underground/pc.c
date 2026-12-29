@@ -228,7 +228,7 @@ void UndergroundPC_ProcessPCInteraction(int unused0, int unused1, void *data, vo
 
     if (pcInteraction->playerNetID == CommSys_CurNetId()) {
         if (pcInteraction->pcNetID == CommSys_CurNetId()) {
-            Sound_PlayEffect(SEQ_SE_DP_PC_ON_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_PC_ON);
             CommPlayerMan_PauseFieldSystem();
             UndergroundPC_OpenPCMenu(fieldSystem);
         } else {
@@ -279,7 +279,7 @@ static int UndergroundPC_TryWithdrawGood(int slot, UndergroundMenu *menu)
     return FALSE;
 }
 
-static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, u32 menuItemIdx, u8 unused)
+static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, MenuSelection menuItemIdx, u8 unused)
 {
     ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     int index = menuItemIdx;
@@ -291,7 +291,7 @@ static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, u32 menuI
     UndergroundTextPrinter_PrintTextInstant(UndergroundMan_GetMiscTextPrinter(), UndergroundPC_Text_DecorateDescription + index, FALSE, NULL);
 }
 
-static void UndergroundPC_PrintRadarMenuItemDescription(ListMenu *listMenu, u32 menuItemIdx, u8 unused)
+static void UndergroundPC_PrintRadarMenuItemDescription(ListMenu *listMenu, MenuSelection menuItemIdx, u8 unused)
 {
     ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     int index = menuItemIdx;
@@ -307,7 +307,7 @@ static BOOL UndergroundPC_HandleMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->listMenu);
     u16 listPos, cursorPos;
     ListMenu_GetListAndCursorPos(menu->listMenu, &listPos, &cursorPos);
 
@@ -318,7 +318,7 @@ static BOOL UndergroundPC_HandleMenu(SysTask *sysTask, void *data)
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SEQ_SE_DP_PC_LOGOFF_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PC_LOGOFF);
         menu->state = UG_PC_MENU_STATE_EXIT;
         break;
     case UG_PC_MENU_OPTION_DECORATE:
@@ -336,19 +336,19 @@ static BOOL UndergroundPC_HandleMenu(SysTask *sysTask, void *data)
         }
         break;
     case UG_PC_MENU_OPTION_USE_RADAR:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->state = UG_PC_MENU_STATE_INIT_RADAR_MENU;
         break;
     case UG_PC_MENU_OPTION_CHECK_FLAGS:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->state = UG_PC_MENU_STATE_INIT_CHECK_FLAGS;
         break;
     case UG_PC_MENU_OPTION_STORE_GOODS:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->state = UG_PC_MENU_STATE_INIT_STORE_GOODS;
         break;
     case UG_PC_MENU_OPTION_RECEIVE_GOODS:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->state = UG_PC_MENU_STATE_INIT_WITHDRAW_GOODS;
         break;
     default:
@@ -448,7 +448,7 @@ static BOOL UndergroundPC_HandleRadarMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->listMenu);
 
     u16 listPos, cursorPos;
     ListMenu_GetListAndCursorPos(menu->listMenu, &listPos, &cursorPos);
@@ -460,7 +460,7 @@ static BOOL UndergroundPC_HandleRadarMenu(SysTask *sysTask, void *data)
     case MENU_NOTHING_CHOSEN:
         return FALSE;
     case MENU_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         menu->state = UG_PC_MENU_STATE_INIT;
         break;
     case RADAR_MENU_OPTION_TREASURE:
@@ -617,7 +617,7 @@ static BOOL UndergroundPC_DecorateTask(FieldTask *task)
 
     switch (ctx->state) {
     case DECORATE_STATE_FADE:
-        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN);
         StartScreenFade(FADE_SUB_THEN_MAIN, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, HEAP_ID_FIELD1);
         ctx->state = DECORATE_STATE_UPDATE_CAMERA;
         break;
@@ -871,7 +871,7 @@ static void UndergroundPC_TakeFlagPromptTask(SysTask *sysTask, void *data)
         }
         break;
     case TAKE_FLAG_PROMPT_STATE_MAIN:
-        int input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
+        MenuSelection input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
 
         if (input == MENU_NOTHING_CHOSEN) {
             return;
@@ -941,7 +941,7 @@ void UndergroundPC_ProcessTakenFlag(int unused0, int unused1, void *data, void *
     if (CommSys_CurNetId() == pcInteraction->playerNetID) {
         UndergroundTextPrinter_SetPlayerNameIndex0(UndergroundMan_GetCaptureFlagTextPrinter(), CommInfo_TrainerInfo(pcInteraction->pcNetID));
         UndergroundTextPrinter_PrintText(UndergroundMan_GetCaptureFlagTextPrinter(), UndergroundCaptureFlag_Text_YouObtainedFlag, TRUE, UndergroundPC_ResumeFieldSystem);
-        Sound_PlayBGM(SEQ_HATANIGE_sseq);
+        Sound_PlayBGM(SEQ_HATANIGE);
     }
 
     UndergroundPlayer_TryTakeFlagFromBase(pcInteraction->playerNetID, pcInteraction->pcNetID);
@@ -954,6 +954,6 @@ static void UndergroundPC_UpdateCursorPos(UndergroundMenu *menu)
     ListMenu_CalcTrueCursorPos(menu->listMenu, &menu->listMenuPos);
 
     if (prevPos != menu->listMenuPos) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }

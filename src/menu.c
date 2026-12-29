@@ -64,22 +64,22 @@ void Menu_Free(Menu *menu, u8 *outCursorPos)
     Heap_FreeExplicit(menu->heapID, menu);
 }
 
-u32 Menu_ProcessInput(Menu *menu)
+MenuSelection Menu_ProcessInput(Menu *menu)
 {
     menu->lastAction = MENU_ACTION_NONE;
 
     if (JOY_NEW(PAD_BUTTON_A)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
-        return menu->template.choices[menu->cursorPos].callbackFunction;
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
+        return (MenuSelection)menu->template.choices[menu->cursorPos].callbackFunction;
     }
 
     if (JOY_NEW(menu->cancelKeys)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return MENU_CANCEL;
     }
 
     if (JOY_NEW(PAD_KEY_UP)) {
-        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_UP, SE_CONFIRM_sseq_3) == TRUE) {
+        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_UP, SEQ_SE_CONFIRM) == TRUE) {
             menu->lastAction = MENU_ACTION_MOVE_UP;
         }
 
@@ -87,7 +87,7 @@ u32 Menu_ProcessInput(Menu *menu)
     }
 
     if (JOY_NEW(PAD_KEY_DOWN)) {
-        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_DOWN, SE_CONFIRM_sseq_3) == TRUE) {
+        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_DOWN, SEQ_SE_CONFIRM) == TRUE) {
             menu->lastAction = MENU_ACTION_MOVE_DOWN;
         }
 
@@ -95,7 +95,7 @@ u32 Menu_ProcessInput(Menu *menu)
     }
 
     if (JOY_NEW(PAD_KEY_LEFT)) {
-        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_LEFT, SE_CONFIRM_sseq_3) == TRUE) {
+        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_LEFT, SEQ_SE_CONFIRM) == TRUE) {
             menu->lastAction = MENU_ACTION_MOVE_LEFT;
         }
 
@@ -103,7 +103,7 @@ u32 Menu_ProcessInput(Menu *menu)
     }
 
     if (JOY_NEW(PAD_KEY_RIGHT)) {
-        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_RIGHT, SE_CONFIRM_sseq_3) == TRUE) {
+        if (TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_RIGHT, SEQ_SE_CONFIRM) == TRUE) {
             menu->lastAction = MENU_ACTION_MOVE_RIGHT;
         }
 
@@ -113,17 +113,17 @@ u32 Menu_ProcessInput(Menu *menu)
     return MENU_NOTHING_CHOSEN;
 }
 
-u32 Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
+MenuSelection Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
 {
     menu->lastAction = MENU_ACTION_NONE;
 
     if (JOY_NEW(PAD_BUTTON_A)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return menu->template.choices[menu->cursorPos].index;
     }
 
     if (JOY_NEW(menu->cancelKeys)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return MENU_CANCEL;
     }
 
@@ -162,31 +162,31 @@ u32 Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
     return MENU_NOTHING_CHOSEN;
 }
 
-u32 Menu_ProcessExternalInput(Menu *menu, u8 input)
+MenuSelection Menu_ProcessExternalInput(Menu *menu, u8 input)
 {
     switch (input) {
     case MENU_INPUT_CONFIRM:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return menu->template.choices[menu->cursorPos].index;
 
     case MENU_INPUT_CANCEL:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return MENU_CANCEL;
 
     case MENU_INPUT_MOVE_UP:
-        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_UP, SE_CONFIRM_sseq_3);
+        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_UP, SEQ_SE_CONFIRM);
         return MENU_NOTHING_CHOSEN;
 
     case MENU_INPUT_MOVE_DOWN:
-        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_DOWN, SE_CONFIRM_sseq_3);
+        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_DOWN, SEQ_SE_CONFIRM);
         return MENU_NOTHING_CHOSEN;
 
     case MENU_INPUT_MOVE_LEFT:
-        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_LEFT, SE_CONFIRM_sseq_3);
+        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_LEFT, SEQ_SE_CONFIRM);
         return MENU_NOTHING_CHOSEN;
 
     case MENU_INPUT_MOVE_RIGHT:
-        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_RIGHT, SE_CONFIRM_sseq_3);
+        TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_RIGHT, SEQ_SE_CONFIRM);
         return MENU_NOTHING_CHOSEN;
     }
 
@@ -378,9 +378,9 @@ Menu *Menu_MakeYesNoChoice(BgConfig *bgConfig, const WindowTemplate *winTemplate
     return Menu_MakeYesNoChoiceWithCursorAt(bgConfig, winTemplate, borderTileStart, borderPalette, 0, heapID);
 }
 
-u32 Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
+MenuSelection Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
 {
-    u32 result = Menu_ProcessInput(menu);
+    MenuSelection result = Menu_ProcessInput(menu);
     if (result != MENU_NOTHING_CHOSEN) {
         Menu_DestroyForExit(menu, heapID);
     }
@@ -388,9 +388,9 @@ u32 Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
     return result;
 }
 
-u32 Menu_ProcessExternalInputAndHandleExit(Menu *menu, u8 input, u32 heapID)
+MenuSelection Menu_ProcessExternalInputAndHandleExit(Menu *menu, u8 input, u32 heapID)
 {
-    u32 result = Menu_ProcessExternalInput(menu, input);
+    MenuSelection result = Menu_ProcessExternalInput(menu, input);
     if (result != MENU_NOTHING_CHOSEN) {
         Menu_DestroyForExit(menu, heapID);
     }

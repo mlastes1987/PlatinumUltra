@@ -3,6 +3,7 @@
 #include "res/text/bank/menu_entries.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_arcade_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleArcade_SingleAttendant
@@ -35,7 +36,7 @@ BattleArcade_HideBattleFrontierReporter:
     End
 
 BattleArcade_SingleAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -44,7 +45,7 @@ BattleArcade_SingleAttendant:
     End
 
 BattleArcade_MultiAttendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x03, 0
@@ -186,7 +187,7 @@ BattleArcade_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleArcade_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 32, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_32, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleArcade_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleArcade_ErrorJoiningGroup
     GoTo BattleArcade_StartMultiChallenge
@@ -206,7 +207,7 @@ BattleArcade_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleArcade_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 32, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_32, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleArcade_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleArcade_ErrorBecomingLeader
     GoTo BattleArcade_StartMultiChallenge
@@ -279,7 +280,7 @@ BattleArcade_WalkIntoCorridor:
     CallIfEq VAR_BATTLE_ARCADE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_SINGLE, BattleArcade_WalkToCorridorSingleChallenge
     CallIfEq VAR_BATTLE_ARCADE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_DOUBLE, BattleArcade_WalkToCorridorDoubleChallenge
     CallIfEq VAR_BATTLE_ARCADE_CHALLENGE_TYPE, FRONTIER_CHALLENGE_MULTI, BattleArcade_WalkToCorridorMultiChallenge
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    PlaySE SEQ_SE_DP_KAIDAN2
     GoTo BattleArcade_StartChallenge
     End
 
@@ -459,8 +460,8 @@ BattleArcade_SaveGame:
     ShowSavingIcon
     TrySaveGame VAR_RESULT
     HideSavingIcon
-    PlaySE SEQ_SE_DP_SAVE_sseq
-    WaitSE SEQ_SE_DP_SAVE_sseq
+    PlaySE SEQ_SE_DP_SAVE
+    WaitSE SEQ_SE_DP_SAVE
     Return
 
 BattleArcade_OnFrame_DidntSaveBeforeQuit:
@@ -485,7 +486,7 @@ BattleArcade_EarnedSilverPrint:
     Message BattleArcade_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleArcade_Text_SilverPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_ARCADE_PRINT_STATE, 2
     Return
@@ -494,7 +495,7 @@ BattleArcade_EarnedGoldPrint:
     Message BattleArcade_Text_PrintForVictory
     BufferPlayerName 0
     Message BattleArcade_Text_GoldPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_ARCADE_PRINT_STATE, 4
     CallCommonScript CommonScript_CheckObtainedAllGoldPrints
